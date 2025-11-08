@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>American Dream — Волонтёры</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+    body{
+      font-family:'Poppins',sans-serif;
+      margin:0;
+      color:#fff;
+      background: linear-gradient(135deg,#0fc18d,#0b74de);
+      animation:bgAnimation 20s infinite alternate;
+      overflow-x:hidden;
+    }
+    @keyframes bgAnimation{
+      0%{background:linear-gradient(135deg,#0fc18d,#0b74de);}
+      50%{background:linear-gradient(135deg,#12d3a0,#1080ff);}
+      100%{background:linear-gradient(135deg,#0fc18d,#0b74de);}
+    }
+
+    header{text-align:center;padding:40px;}
+    header .logo{background:#fff;color:#0b74de;padding:12px 24px;border-radius:20px;font-weight:800;font-size:2rem;display:inline-block;}
+    header h1{margin:20px 0 10px;font-size:2.4rem;}
+    header p{max-width:700px;margin:0 auto;font-size:1.1rem;opacity:0.9;}
+
+    .container{padding:20px;max-width:1200px;margin:0 auto;}
+    .motivation{
+      background:rgba(255,255,255,0.1);
+      border-radius:20px;
+      padding:32px;
+      text-align:center;
+      margin-bottom:40px;
+      transform:translateY(50px);
+      opacity:0;
+      transition:0.8s ease;
+    }
+    .motivation.visible{transform:translateY(0);opacity:1;}
+
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:24px;}
+    .card{
+      background:rgba(255,255,255,0.1);
+      border-radius:20px;
+      padding:24px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.3);
+      backdrop-filter:blur(8px);
+      transition:transform 0.4s, box-shadow 0.4s, opacity 0.8s;
+      opacity:0;
+      transform:translateY(50px);
+    }
+    .card.visible{opacity:1;transform:translateY(0);}
+    .card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(255,255,255,0.5);}
+
+    h2{color:#fff;}
+    .roles{list-style:none;padding:0;margin:0;}
+    .roles li{padding:12px 16px;margin-bottom:12px;border-radius:14px;background:rgba(255,255,255,0.15);transition:0.3s;}
+    .roles li:hover{background:rgba(255,255,255,0.3);transform:scale(1.03);}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff;color:#0b74de;margin-left:8px;}
+
+    form label{display:block;margin-bottom:6px;font-weight:600;}
+    input,textarea,select{width:100%;padding:12px;border-radius:12px;border:none;background:rgba(255,255,255,0.2);color:#fff;margin-bottom:12px;outline:none;}
+    .btn{
+      padding:12px 20px;
+      border-radius:16px;
+      border:none;
+      font-weight:700;
+      color:#fff;
+      background:linear-gradient(90deg,#0fc18d,#0b74de);
+      cursor:pointer;
+      transition:0.4s;
+    }
+    .btn:hover{transform:scale(1.1) rotate(-2deg);box-shadow:0 0 20px #fff;}
+
+    .certificate{text-align:center;margin-top:50px;opacity:0;transform:translateY(50px);transition:1s ease;}
+    .certificate.visible{opacity:1;transform:translateY(0);}
+    .certificate img{width:100%;max-width:700px;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,0.5);}
+    .certificate p{font-size:20px;font-weight:700;color:#fff;text-align:center;margin-bottom:20px;}
+
+    footer{text-align:center;padding:40px;opacity:0.8;}
+
+    @media(max-width:900px){.grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AD</div>
+  <h1>Представляет Firdaus</h1>
+  <p>Присоединяйтесь к команде мечты: вдохновляйте, помогайте и развивайтесь вместе с нами!</p>
+</header>
+
+<div class="container">
+
+  <div class="motivation">
+    <h2>Стань частью перемен!</h2>
+    <p>Каждый волонтёр American Dream помогает создавать будущее — через обучение, поддержку и вдохновение. Вместе мы меняем мир к лучшему!</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Роли волонтёров</h2>
+      <ul class="roles">
+        <li>Преподаватель помощник <span class="badge">Обучение</span></li>
+        <li>Координатор мероприятий <span class="badge">Event</span></li>
+        <li>Контент и SMM <span class="badge">Коммуникации</span></li>
+        <li>Техническая поддержка <span class="badge">IT</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Стать волонтёром</h2>
+      <p>Заполните форму и мы свяжемся через WhatsApp:</p>
+      <form id="volForm">
+        <label>Имя и фамилия</label>
+        <input id="name" type="text" required>
+        <label>Телефон</label>
+        <input id="phone" type="text" required>
+        <label>Email</label>
+        <input id="email" type="email">
+        <label>Роль</label>
+        <select id="role">
+          <option>Преподаватель помощник</option>
+          <option>Координатор</option>
+          <option>Контент и SMM</option>
+          <option>Техническая поддержка</option>
+        </select>
+        <label>О себе</label>
+        <textarea id="notes" placeholder="Ваши навыки, свободное время, город"></textarea>
+        <button type="button" class="btn" onclick="submitForm()">Отправить</button>
+        <p id="msg"></p>
+      </form>
+      <p>Адрес: Атабаева 21</p>
+    </div>
+  </div>
+
+  <div class="certificate">
+    <p>Когда вы закончите — получите сертификат</p>
+    <img src="https://abrakadabra.fun/uploads/posts/2022-01/1643333070_1-abrakadabra-fun-p-sertifikat-pustoi-shablon-2.jpg" alt="Сертификат">
+  </div>
+
+</div>
+
+<footer>
+  © American Dream — Волонтёры. Вместе к мечте!
+</footer>
+
+<script>
+  function submitForm(){
+    const name=document.getElementById('name').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const role=document.getElementById('role').value;
+    const notes=document.getElementById('notes').value.trim();
+    const msg=document.getElementById('msg');
+    if(!name||!phone){msg.textContent='Введите имя и телефон'; msg.style.color='red'; return;}
+    const text=encodeURIComponent(`Здравствуйте! Хочу стать волонтёром. Имя: ${name}\nТелефон: ${phone}\nРоль: ${role}\nО себе: ${notes}`);
+    window.open(`https://wa.me/996555887383?text=${text}`,'_blank');
+    msg.textContent='Форма отправлена — откроется WhatsApp!';
+    msg.style.color='lightgreen';
+  }
+
+  // Анимация появления при скролле
+  function animateOnScroll(){
+    const elements = document.querySelectorAll('.card, .motivation, .certificate');
+    const triggerBottom = window.innerHeight * 0.85;
+    elements.forEach(el=>{
+      const box = el.getBoundingClientRect();
+      if(box.top < triggerBottom){el.classList.add('visible');}
+    });
+  }
+
+  window.addEventListener('scroll',animateOnScroll);
+  window.addEventListener('load',animateOnScroll);
+</script>
+
+</body>
+</html>
